@@ -9,11 +9,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: unzip -o github_actions.zip
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: unzip -o linguas.zip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu
       - run: npm install three puppeteer
-      - run: node r.mjs 0 300
-      - run: ffmpeg -y -framerate 30 -i q/%04d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart video.mp4
+      - run: while [ $(ls ql 2>/dev/null | wc -l) -lt 1800 ]; do node rl.mjs; done
+      - run: ffmpeg -y -framerate 30 -i ql/%04d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart video.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: video
