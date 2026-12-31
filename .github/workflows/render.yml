@@ -1,0 +1,20 @@
+name: Renderizar video
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: unzip -o github_actions.zip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm install three puppeteer
+      - run: node r.mjs 0 300
+      - run: ffmpeg -y -framerate 30 -i q/%04d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: video.mp4
